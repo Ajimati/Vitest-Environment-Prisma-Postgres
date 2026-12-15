@@ -1,11 +1,24 @@
+# Vitest Environment Prisma Postgres
+
+Vitest environment for Prisma & PostgreSQL designed for fast integration tests: seed your database once with production-like data, then run each test in a transaction that is rolled back after execution. Tests remain isolated without expensive reseeding
+
+<a href="https://www.npmjs.com/package/vitest-environment-prisma-postgres"><img src="https://img.shields.io/npm/v/vitest-environment-prisma-postgres.svg?style=flat" /></a> <a href="https://github.com/codepunkt/vitest-environment-prisma-postgres/blob/main/.github/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" /></a> <a href="https://github.com/codepunkt/vitest-environment-prisma-postgres/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" /></a> <a href="https://codecov.io/gh/codepunkt/vitest-environment-prisma-postgres"><img src="https://codecov.io/gh/codepunkt/vitest-environment-prisma-postgres/graph/badge.svg?token=BI1IWN0F3G" /></a>
+
+## Table of contents
+
+- [Motivation](#motivation)
+- [Features](#features)
+- [Installation & Setup](#installation--setup)
+- [Use your own Prisma client and Vitest environment](#use-your-own-prisma-client-and-vitest-environment)
+- [TypeScript configuration](#typescript-configuration)
+- [Known limitations](#known-limitations)
+
+---
+
 ![vitest-environment-prisma-postgres](https://i.imgur.com/KUxDm4b.png)
 
 <div align="center">
   <h1>vitest-environment-prisma-postgres</h1>
-  <a href="https://www.npmjs.com/package/vitest-environment-prisma-postgres"><img src="https://img.shields.io/npm/v/vitest-environment-prisma-postgres.svg?style=flat" /></a>
-  <a href="https://github.com/codepunkt/vitest-environment-prisma-postgres/blob/main/.github/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" /></a>
-  <a href="https://github.com/codepunkt/vitest-environment-prisma-postgres/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" /></a>
-  <a href="https://codecov.io/gh/codepunkt/vitest-environment-prisma-postgres"><img src="https://codecov.io/gh/codepunkt/vitest-environment-prisma-postgres/graph/badge.svg?token=BI1IWN0F3G" /></a>
   <br />
   <br />
   <a href="#features">Features</a>
@@ -125,7 +138,7 @@ Please make sure that you're mocking exactly the module path that your code is u
 
 #### Step 6: Seed once per test run
 
-Make sure to seed your test database at the beginning of every test run. 
+Make sure to seed your test database at the beginning of every test run.
 
 ## Use your own Prisma client and Vitest environment
 
@@ -187,7 +200,6 @@ vi.mock('./generated/prisma-client', () => ({
 }));
 ```
 
-
 Adding "vitest-environment-prisma-postgres" to `compilerOptions.types` ensures that the global declaration is loaded and the mock is type-safe.
 
 ## Known limitations
@@ -197,6 +209,10 @@ Adding "vitest-environment-prisma-postgres" to `compilerOptions.types` ensures t
   - Do not use `test.concurrent` for tests that touch the database.
   - Keep `maxConcurrency` at `1` for DB integration tests so a worker does not run multiple DB tests at once.
 
+## Contributing
+
+Open an issue before a large change.
+
 ## License
 
-MIT
+`MIT` — see [LICENSE](LICENSE), which is the original licence and has not been modified.
